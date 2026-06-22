@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -5,164 +6,360 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>社会保険料の控除について</title>
   <style>
+    :root {
+      --navy: #0f2742;
+      --blue: #2563eb;
+      --sky: #eaf3ff;
+      --green: #0f766e;
+      --green-bg: #ecfdf5;
+      --orange: #ea580c;
+      --orange-bg: #fff7ed;
+      --gray: #64748b;
+      --light: #f8fafc;
+      --border: #dbe3ee;
+      --text: #1e293b;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      padding: 0;
+      background:
+        radial-gradient(circle at top left, #dbeafe 0, transparent 32%),
+        linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
       font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
-      background: #f4f6f8;
-      color: #1f2933;
+      color: var(--text);
       line-height: 1.8;
     }
 
     .page {
-      max-width: 960px;
+      max-width: 980px;
       margin: 40px auto;
-      padding: 32px;
-      background: #ffffff;
-      border-radius: 18px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      padding: 0;
+      background: var(--white);
+      border-radius: 22px;
+      box-shadow: 0 24px 70px rgba(15, 39, 66, 0.16);
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 42px 48px 38px;
+      background: linear-gradient(135deg, #0f2742 0%, #1e3a8a 58%, #2563eb 100%);
+      color: white;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .label {
+      display: inline-block;
+      padding: 5px 14px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255,255,255,0.45);
+      border-radius: 999px;
+      font-size: 13px;
+      letter-spacing: 0.08em;
     }
 
     h1 {
-      margin: 0 0 24px;
-      padding-bottom: 16px;
-      border-bottom: 4px solid #2563eb;
-      font-size: 30px;
-      color: #111827;
+      margin: 0;
+      font-size: 32px;
+      line-height: 1.35;
+      font-weight: 800;
     }
 
-    h2 {
-      margin-top: 40px;
-      padding: 12px 16px;
-      background: #eff6ff;
-      border-left: 6px solid #2563eb;
-      border-radius: 8px;
-      font-size: 22px;
-      color: #1e3a8a;
-    }
-
-    h3 {
-      margin-top: 28px;
-      font-size: 18px;
-      color: #111827;
-    }
-
-    p {
-      margin: 12px 0;
+    .subtitle {
+      margin-top: 14px;
+      max-width: 760px;
+      color: #dbeafe;
       font-size: 16px;
     }
 
-    .lead {
-      padding: 22px 24px;
-      background: #ecfdf5;
-      border: 2px solid #10b981;
-      border-radius: 14px;
-      font-size: 18px;
+    .content {
+      padding: 42px 48px 50px;
+    }
+
+    .answer-box {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 20px;
+      align-items: center;
+      padding: 26px 28px;
+      margin-bottom: 34px;
+      background: var(--green-bg);
+      border: 1px solid #99f6e4;
+      border-radius: 18px;
+    }
+
+    .answer-icon {
+      width: 72px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      background: var(--green);
+      color: white;
+      font-size: 34px;
       font-weight: bold;
+    }
+
+    .answer-title {
+      margin: 0 0 6px;
       color: #064e3b;
+      font-size: 22px;
+      font-weight: 800;
     }
 
-    .point {
-      margin: 24px 0;
-      padding: 20px 24px;
-      background: #fff7ed;
-      border: 2px solid #fb923c;
-      border-radius: 14px;
+    .answer-text {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: #134e4a;
     }
 
-    .point-title {
-      margin-bottom: 8px;
-      font-weight: bold;
-      color: #c2410c;
-      font-size: 18px;
-    }
-
-    .flow {
+    h2 {
+      margin: 42px 0 18px;
+      font-size: 23px;
+      color: var(--navy);
       display: flex;
-      gap: 16px;
-      margin: 24px 0;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
     }
 
-    .card {
-      flex: 1;
-      min-width: 240px;
-      padding: 20px;
-      background: #f9fafb;
-      border: 1px solid #d1d5db;
-      border-radius: 14px;
+    h2::before {
+      content: "";
+      width: 8px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--blue);
+      display: inline-block;
     }
 
-    .card strong {
-      display: block;
+    p {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .rule-card {
+      padding: 24px 26px;
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      margin: 18px 0 28px;
+    }
+
+    .rule-main {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy);
       margin-bottom: 8px;
-      font-size: 18px;
-      color: #111827;
+    }
+
+    .marker {
+      background: linear-gradient(transparent 62%, #fde68a 62%);
+      font-weight: 800;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: 1fr 90px 1fr;
+      gap: 16px;
+      align-items: stretch;
+      margin: 24px 0;
+    }
+
+    .company-card {
+      padding: 24px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      box-shadow: 0 10px 28px rgba(15, 39, 66, 0.08);
+    }
+
+    .company-card.before {
+      border-top: 6px solid var(--gray);
+    }
+
+    .company-card.after {
+      border-top: 6px solid var(--blue);
+    }
+
+    .company-name {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .company-date {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .company-sub {
+      margin-top: 6px;
+      color: var(--gray);
+      font-size: 14px;
     }
 
     .arrow {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
-      color: #6b7280;
+      color: var(--blue);
+      font-size: 36px;
+      font-weight: 900;
     }
 
-    .rule-box {
-      margin: 24px 0;
-      padding: 22px 24px;
-      background: #f8fafc;
-      border-left: 6px solid #64748b;
-      border-radius: 12px;
+    .key-box {
+      padding: 26px 28px;
+      margin: 28px 0;
+      background: var(--orange-bg);
+      border: 1px solid #fed7aa;
+      border-radius: 18px;
     }
 
-    .highlight {
-      background: linear-gradient(transparent 60%, #fde68a 60%);
-      font-weight: bold;
-    }
-
-    ul {
-      margin: 12px 0 12px 24px;
-      padding: 0;
-    }
-
-    li {
+    .key-title {
       margin-bottom: 8px;
+      color: #9a3412;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .key-box p {
+      color: #7c2d12;
+      font-weight: 700;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin: 22px 0;
+    }
+
+    .mini-card {
+      padding: 22px 24px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(15, 39, 66, 0.06);
+    }
+
+    .mini-card h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 18px;
+    }
+
+    .mini-card p {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .no-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .no-item {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      font-weight: 700;
+    }
+
+    .no-item::before {
+      content: "不要";
+      display: inline-block;
+      margin-right: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 12px;
+      font-weight: 900;
     }
 
     .conclusion {
-      margin-top: 36px;
-      padding: 26px;
-      background: #1e3a8a;
-      color: #ffffff;
-      border-radius: 16px;
+      margin-top: 42px;
+      padding: 32px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #0f2742 0%, #1e40af 100%);
+      color: white;
     }
 
     .conclusion h2 {
-      margin-top: 0;
-      padding: 0;
-      background: none;
-      border: none;
-      color: #ffffff;
+      margin: 0 0 18px;
+      color: white;
+    }
+
+    .conclusion h2::before {
+      background: white;
     }
 
     .conclusion p {
       font-size: 18px;
-      font-weight: bold;
+      font-weight: 800;
     }
 
     .note {
-      margin-top: 28px;
-      padding: 18px 22px;
-      background: #fef2f2;
-      border: 1px solid #fca5a5;
-      border-radius: 12px;
-      color: #7f1d1d;
+      margin-top: 24px;
+      padding: 16px 18px;
+      border-left: 5px solid #94a3b8;
+      background: #f8fafc;
+      color: #475569;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        margin: 0;
+        border-radius: 0;
+      }
+
+      .hero,
+      .content {
+        padding: 30px 22px;
+      }
+
+      .answer-box {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+
+      .arrow {
+        transform: rotate(90deg);
+      }
+
+      .two-column,
+      .no-list {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media print {
       body {
-        background: #ffffff;
+        background: white;
       }
 
       .page {
@@ -170,160 +367,178 @@
         box-shadow: none;
         border-radius: 0;
       }
+
+      .hero {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
     }
   </style>
 </head>
 
 <body>
-  <div class="page">
-    <h1>社会保険料の控除について</h1>
+  <main class="page">
 
-    <div class="lead">
-      今回のケースでは、B社が7月25日に手当や転勤一時金を支給しても、B社で社会保険料を控除する必要はありません。
-    </div>
+    <section class="hero">
+      <div class="label">社会保険実務メモ</div>
+      <h1>資格喪失後にB社から支給される<br>手当・転勤一時金の社会保険料控除</h1>
+      <p class="subtitle">
+        7月25日にB社から支給がある場合でも、B社で社会保険料を控除する必要があるかを整理します。
+      </p>
+    </section>
 
-    <h2>1. 社会保険料控除の基本的な考え方</h2>
+    <section class="content">
 
-    <p>
-      社会保険料は、一般的に
-      <span class="highlight">当月分の保険料を翌月支給の給与から控除</span>
-      します。
-    </p>
+      <div class="answer-box">
+        <div class="answer-icon">結</div>
+        <div>
+          <p class="answer-title">B社で社会保険料の控除は不要です。</p>
+          <p class="answer-text">
+            B社では6月に資格喪失しており、B社の6月分社会保険料が発生しないためです。
+          </p>
+        </div>
+      </div>
 
-    <div class="rule-box">
+      <h2>1. 社会保険料控除の原則</h2>
+
+      <div class="rule-card">
+        <div class="rule-main">
+          社会保険料は、原則として「当月分」を「翌月支給給与」から控除します。
+        </div>
+        <p>
+          たとえば、7月25日支給の給与から控除する社会保険料は、通常であれば
+          <span class="marker">6月分の社会保険料</span>
+          です。
+        </p>
+      </div>
+
       <p>
-        たとえば、7月25日に支給する給与から控除する社会保険料は、通常であれば
-        <strong>6月分の社会保険料</strong>
+        したがって、今回まず確認すべきなのは、
+        <strong>「B社で6月分の社会保険料が発生しているか」</strong>
         です。
       </p>
-    </div>
 
-    <p>
-      そのため、まず確認すべきなのは、
-      「B社で6月分の社会保険料が発生するのか」という点です。
-    </p>
+      <h2>2. 今回の資格関係</h2>
 
-    <h2>2. 今回の資格関係</h2>
+      <div class="timeline">
+        <div class="company-card before">
+          <div class="company-name">B社</div>
+          <div class="company-date">6月25日まで</div>
+          <div class="company-sub">B社の健康保険組合</div>
+        </div>
 
-    <div class="flow">
-      <div class="card">
-        <strong>B社</strong>
-        6月25日まで<br />
-        B社の健康保険組合
+        <div class="arrow">→</div>
+
+        <div class="company-card after">
+          <div class="company-name">C社</div>
+          <div class="company-date">6月26日から</div>
+          <div class="company-sub">C社の健康保険組合</div>
+        </div>
       </div>
 
-      <div class="arrow">→</div>
+      <p>
+        Aさんは6月25日までB社、6月26日からC社という前提です。
+      </p>
 
-      <div class="card">
-        <strong>C社</strong>
-        6月26日から<br />
-        C社の健康保険組合
+      <p>
+        この場合、B社では6月に社会保険の資格を喪失します。
+        社会保険料は、資格喪失日の属する月については発生せず、
+        原則としてその前月分までが対象です。
+      </p>
+
+      <div class="key-box">
+        <div class="key-title">今回の一番重要なポイント</div>
+        <p>
+          7月支給給与から通常控除するのは6月分保険料ですが、B社では6月に資格喪失しているため、
+          <span class="marker">B社の6月分社会保険料は発生しません。</span>
+        </p>
       </div>
-    </div>
 
-    <p>
-      Aさんは、6月25日までB社、6月26日からC社という前提です。
-    </p>
+      <h2>3. 7月25日にB社から支給があってもどうなるか</h2>
 
-    <p>
-      この場合、B社では6月に社会保険の資格を喪失します。
-      社会保険料は、資格喪失日の属する月については発生せず、
-      原則としてその前月分までが対象となります。
-    </p>
-
-    <div class="point">
-      <div class="point-title">今回の重要ポイント</div>
       <p>
-        B社では6月に資格喪失するため、
-        <span class="highlight">B社の6月分社会保険料は発生しません。</span>
+        B社が7月25日に手当や転勤一時金を支給したとしても、
+        その時点でAさんはすでにB社の被保険者ではありません。
       </p>
+
       <p>
-        したがって、7月25日支給給与から本来控除するはずの
-        「B社の6月分社会保険料」自体が存在しない、という整理になります。
+        そのため、B社では当該支給額から社会保険料を控除する必要はありません。
+        また、B社の健康保険組合や年金事務所に、当該支給分に係る社会保険料を納付する必要もありません。
       </p>
-    </div>
 
-    <h2>3. B社が7月25日に手当・転勤一時金を支給する場合</h2>
+      <h2>4. 転勤一時金の考え方</h2>
 
-    <p>
-      B社が7月25日に手当や転勤一時金を支給したとしても、
-      その時点でAさんはすでにB社の被保険者ではありません。
-    </p>
+      <div class="two-column">
+        <div class="mini-card">
+          <h3>実費弁償的な場合</h3>
+          <p>
+            赴任旅費、引越費用、移動費用などの補填であれば、
+            そもそも社会保険上の報酬には該当しません。
+          </p>
+        </div>
 
-    <p>
-      そのため、B社では当該支給額から社会保険料を控除する必要はありません。
-      また、B社の健康保険組合や年金事務所に、当該支給分に係る社会保険料を納付する必要もありません。
-    </p>
+        <div class="mini-card">
+          <h3>報酬・賞与に当たるとしても</h3>
+          <p>
+            支給時点でAさんはB社の被保険者ではないため、
+            B社側の社会保険料計算には反映しません。
+          </p>
+        </div>
+      </div>
 
-    <h2>4. 転勤一時金の考え方</h2>
+      <div class="key-box">
+        <div class="key-title">判断の軸</div>
+        <p>
+          転勤一時金が報酬に当たるかどうか以前に、
+          <span class="marker">B社ではすでに社会保険資格を喪失している</span>
+          という点が重要です。
+        </p>
+      </div>
 
-    <h3>実費弁償的な場合</h3>
-    <p>
-      転勤一時金が、赴任旅費、引越費用、移動費用などの補填であり、
-      実費弁償的な性質のものであれば、そもそも社会保険上の報酬には該当しません。
-    </p>
+      <h2>5. B社で不要となる対応</h2>
 
-    <h3>仮に報酬・賞与に該当するとしても</h3>
-    <p>
-      仮に、転勤一時金が給与補填的な性格を持ち、
-      報酬や賞与に該当すると判断される可能性があるとしても、
-      今回は支給時点でAさんはすでにB社の被保険者ではありません。
-    </p>
+      <div class="no-list">
+        <div class="no-item">社会保険料の控除</div>
+        <div class="no-item">B社健保組合への納付</div>
+        <div class="no-item">年金事務所への納付</div>
+        <div class="no-item">標準報酬月額への反映</div>
+        <div class="no-item">標準賞与額への反映</div>
+        <div class="no-item">賞与支払届の提出</div>
+      </div>
 
-    <div class="point">
-      <div class="point-title">ここが結論を左右する点</div>
+      <h2>6. どの健康保険組合に払うのか</h2>
+
       <p>
-        転勤一時金が報酬に当たるかどうか以前に、
-        <span class="highlight">B社ではすでに資格喪失している</span>
-        ため、B社側の社会保険料計算には反映しません。
+        B社としては、7月25日支給分について、
+        <strong>どの健康保険組合にも社会保険料を納付しません。</strong>
       </p>
-    </div>
 
-    <h2>5. B社で必要ない手続き</h2>
-
-    <p>B社では、7月25日支給分について、次の対応は不要です。</p>
-
-    <ul>
-      <li>社会保険料の控除</li>
-      <li>B社の健康保険組合への保険料納付</li>
-      <li>年金事務所への当該支給分に係る保険料納付</li>
-      <li>標準報酬月額への反映</li>
-      <li>標準賞与額への反映</li>
-      <li>月額変更届の提出</li>
-      <li>賞与支払届の提出</li>
-    </ul>
-
-    <h2>6. どの健康保険組合に払うのか</h2>
-
-    <p>
-      B社としては、7月25日支給分について、
-      どの健康保険組合にも社会保険料を納付しません。
-    </p>
-
-    <p>
-      6月26日以降はAさんはC社の被保険者となるため、
-      6月分以降の社会保険料は、C社の健康保険組合に対して、
-      C社が負担・控除することになります。
-    </p>
-
-    <div class="conclusion">
-      <h2>結論</h2>
       <p>
-        7月25日にB社から支給する手当・転勤一時金について、
-        B社で社会保険料を控除する必要はありません。
+        6月26日以降はAさんはC社の被保険者となるため、
+        6月分以降の社会保険料は、C社の健康保険組合に対して、
+        C社が負担・控除することになります。
       </p>
-      <p>
-        理由は、7月支給給与から通常控除するのは6月分保険料ですが、
-        B社では6月に資格喪失しており、B社の6月分社会保険料が発生しないためです。
-      </p>
-      <p>
-        したがって、B社では、当該支給分について社会保険料の控除・納付・標準報酬月額や標準賞与額への反映は不要です。
-      </p>
-    </div>
 
-    <div class="note">
-      ※上記は、Aさんが6月25日までB社、6月26日からC社となり、B社で社会保険資格を喪失することを前提とした整理です。
-    </div>
-  </div>
+      <section class="conclusion">
+        <h2>結論</h2>
+        <p>
+          B社が7月25日に手当・転勤一時金を支給しても、B社で社会保険料を控除する必要はありません。
+        </p>
+        <p>
+          理由は、7月支給給与から通常控除するのは6月分保険料ですが、
+          B社では6月に資格喪失しており、B社の6月分社会保険料が発生しないためです。
+        </p>
+        <p>
+          したがって、B社では、当該支給分について社会保険料の控除・納付・標準報酬月額や標準賞与額への反映は不要です。
+        </p>
+      </section>
+
+      <div class="note">
+        ※上記は、Aさんが6月25日までB社、6月26日からC社となり、B社で社会保険資格を喪失することを前提とした整理です。
+      </div>
+
+    </section>
+  </main>
 </body>
 </html>
+```
