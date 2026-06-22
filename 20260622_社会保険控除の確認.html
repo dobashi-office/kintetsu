@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -9,13 +8,10 @@
     :root {
       --navy: #0f2742;
       --blue: #2563eb;
-      --sky: #eaf3ff;
       --green: #0f766e;
       --green-bg: #ecfdf5;
-      --orange: #ea580c;
       --orange-bg: #fff7ed;
       --gray: #64748b;
-      --light: #f8fafc;
       --border: #dbe3ee;
       --text: #1e293b;
       --white: #ffffff;
@@ -23,195 +19,219 @@
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
-      background:
-        radial-gradient(circle at top left, #dbeafe 0, transparent 32%),
-        linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+      background: #eef2f7;
       font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
       color: var(--text);
       line-height: 1.8;
     }
 
     .page {
-      max-width: 980px;
+      max-width: 860px;
       margin: 40px auto;
-      padding: 0;
       background: var(--white);
-      border-radius: 22px;
-      box-shadow: 0 24px 70px rgba(15, 39, 66, 0.16);
+      border-radius: 20px;
+      box-shadow: 0 4px 6px rgba(15, 39, 66, .06), 0 12px 40px rgba(15, 39, 66, .12);
       overflow: hidden;
     }
 
+    .page-accent {
+      height: 5px;
+      background: linear-gradient(90deg, #0f2742 0%, #2563eb 55%, #60a5fa 100%);
+    }
+
     .hero {
-      padding: 42px 48px 38px;
-      background: linear-gradient(135deg, #0f2742 0%, #1e3a8a 58%, #2563eb 100%);
+      padding: 40px 48px 36px;
+      background: linear-gradient(140deg, #0f2742 0%, #1e3a8a 60%, #1d4ed8 100%);
       color: white;
       position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .07);
     }
 
     .hero::after {
       content: "";
       position: absolute;
-      right: -80px;
-      top: -80px;
-      width: 240px;
-      height: 240px;
+      right: 40px;
+      bottom: -40px;
+      width: 120px;
+      height: 120px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, .05);
     }
 
     .label {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
       padding: 5px 14px;
-      margin-bottom: 18px;
-      border: 1px solid rgba(255,255,255,0.45);
+      border: 1px solid rgba(255, 255, 255, .4);
       border-radius: 999px;
-      font-size: 13px;
-      letter-spacing: 0.08em;
+      font-size: 12px;
+      letter-spacing: .08em;
+      color: rgba(255, 255, 255, .9);
+      margin-bottom: 20px;
     }
 
     h1 {
-      margin: 0;
-      font-size: 32px;
-      line-height: 1.35;
+      font-size: 28px;
+      line-height: 1.4;
       font-weight: 800;
+      position: relative;
+      z-index: 1;
     }
 
     .subtitle {
       margin-top: 14px;
-      max-width: 760px;
-      color: #dbeafe;
-      font-size: 16px;
+      max-width: 700px;
+      color: #bfdbfe;
+      font-size: 15px;
+      position: relative;
+      z-index: 1;
     }
 
     .content {
-      padding: 42px 48px 50px;
+      padding: 40px 48px 48px;
     }
 
     .answer-box {
       display: grid;
-      grid-template-columns: 90px 1fr;
+      grid-template-columns: 80px 1fr;
       gap: 20px;
       align-items: center;
-      padding: 26px 28px;
-      margin-bottom: 34px;
+      padding: 24px 26px;
+      margin-bottom: 32px;
       background: var(--green-bg);
-      border: 1px solid #99f6e4;
-      border-radius: 18px;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 16px;
     }
 
     .answer-icon {
-      width: 72px;
-      height: 72px;
+      width: 64px;
+      height: 64px;
       display: grid;
       place-items: center;
-      border-radius: 20px;
+      border-radius: 16px;
       background: var(--green);
       color: white;
-      font-size: 34px;
-      font-weight: bold;
+      font-size: 28px;
+      font-weight: 900;
     }
 
     .answer-title {
-      margin: 0 0 6px;
+      margin: 0 0 5px;
       color: #064e3b;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
     }
 
     .answer-text {
       margin: 0;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
       color: #134e4a;
     }
 
     h2 {
-      margin: 42px 0 18px;
-      font-size: 23px;
+      margin: 38px 0 16px;
+      font-size: 21px;
       color: var(--navy);
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      font-weight: 800;
     }
 
     h2::before {
       content: "";
-      width: 8px;
-      height: 28px;
+      width: 6px;
+      height: 26px;
       border-radius: 999px;
-      background: var(--blue);
+      background: linear-gradient(180deg, #2563eb, #1d4ed8);
       display: inline-block;
+      flex-shrink: 0;
     }
 
     p {
       margin: 10px 0;
-      font-size: 16px;
+      font-size: 15.5px;
     }
 
     .rule-card {
-      padding: 24px 26px;
-      background: var(--light);
+      padding: 22px 24px 22px 28px;
+      background: #f8fafc;
       border: 1px solid var(--border);
-      border-radius: 18px;
-      margin: 18px 0 28px;
+      border-left: 4px solid var(--blue);
+      border-radius: 0 14px 14px 0;
+      margin: 16px 0 26px;
     }
 
     .rule-main {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
       color: var(--navy);
       margin-bottom: 8px;
     }
 
     .marker {
-      background: linear-gradient(transparent 62%, #fde68a 62%);
+      background: linear-gradient(transparent 58%, #fde68a 58%);
       font-weight: 800;
     }
 
     .timeline {
       display: grid;
-      grid-template-columns: 1fr 90px 1fr;
-      gap: 16px;
-      align-items: stretch;
-      margin: 24px 0;
+      grid-template-columns: 1fr 72px 1fr;
+      gap: 14px;
+      align-items: center;
+      margin: 22px 0;
     }
 
     .company-card {
-      padding: 24px;
-      border-radius: 18px;
+      padding: 22px;
+      border-radius: 16px;
       border: 1px solid var(--border);
-      background: #ffffff;
-      box-shadow: 0 10px 28px rgba(15, 39, 66, 0.08);
+      background: var(--white);
+      box-shadow: 0 2px 8px rgba(15, 39, 66, .06), 0 6px 20px rgba(15, 39, 66, .06);
     }
 
     .company-card.before {
-      border-top: 6px solid var(--gray);
+      border-top: 5px solid #94a3b8;
     }
 
     .company-card.after {
-      border-top: 6px solid var(--blue);
+      border-top: 5px solid var(--blue);
     }
 
     .company-name {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 900;
       color: var(--navy);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .company-date {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
+      color: var(--text);
     }
 
     .company-sub {
-      margin-top: 6px;
+      margin-top: 5px;
       color: var(--gray);
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .arrow {
@@ -219,116 +239,143 @@
       align-items: center;
       justify-content: center;
       color: var(--blue);
-      font-size: 36px;
+      font-size: 30px;
       font-weight: 900;
     }
 
     .key-box {
-      padding: 26px 28px;
-      margin: 28px 0;
+      padding: 24px 26px;
+      margin: 26px 0;
       background: var(--orange-bg);
-      border: 1px solid #fed7aa;
-      border-radius: 18px;
+      border: 1.5px solid #fed7aa;
+      border-radius: 16px;
     }
 
     .key-title {
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       color: #9a3412;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 900;
     }
 
     .key-box p {
       color: #7c2d12;
       font-weight: 700;
+      margin: 0;
     }
 
     .two-column {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin: 22px 0;
+      gap: 16px;
+      margin: 20px 0;
     }
 
     .mini-card {
-      padding: 22px 24px;
-      background: #ffffff;
+      padding: 20px 22px;
+      background: var(--white);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 8px 20px rgba(15, 39, 66, 0.06);
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(15, 39, 66, .05);
     }
 
     .mini-card h3 {
       margin: 0 0 8px;
       color: var(--navy);
-      font-size: 18px;
+      font-size: 17px;
+      font-weight: 700;
     }
 
     .mini-card p {
       margin: 0;
-      font-size: 15px;
+      font-size: 14.5px;
     }
 
     .no-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 18px;
+      gap: 10px;
+      margin-top: 16px;
     }
 
     .no-item {
-      padding: 14px 16px;
-      border-radius: 14px;
+      padding: 13px 16px;
+      border-radius: 12px;
       background: #f1f5f9;
       border: 1px solid #e2e8f0;
       font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .no-item::before {
-      content: "不要";
+    .no-badge {
       display: inline-block;
-      margin-right: 10px;
       padding: 2px 8px;
       border-radius: 999px;
       background: #fee2e2;
       color: #991b1b;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 900;
+      flex-shrink: 0;
     }
 
     .conclusion {
-      margin-top: 42px;
-      padding: 32px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, #0f2742 0%, #1e40af 100%);
+      margin-top: 40px;
+      padding: 30px 32px;
+      border-radius: 18px;
+      background: linear-gradient(140deg, #0f2742 0%, #1e40af 100%);
       color: white;
     }
 
     .conclusion h2 {
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       color: white;
+      font-size: 20px;
     }
 
     .conclusion h2::before {
-      background: white;
+      background: rgba(255, 255, 255, .7);
     }
 
     .conclusion p {
-      font-size: 18px;
-      font-weight: 800;
+      font-size: 16px;
+      font-weight: 700;
+      color: #dbeafe;
+    }
+
+    .conclusion p + p {
+      margin-top: 12px;
     }
 
     .note {
-      margin-top: 24px;
-      padding: 16px 18px;
-      border-left: 5px solid #94a3b8;
+      margin-top: 22px;
+      padding: 14px 16px;
+      border-left: 4px solid #94a3b8;
       background: #f8fafc;
       color: #475569;
-      border-radius: 10px;
-      font-size: 14px;
+      border-radius: 0 10px 10px 0;
+      font-size: 13.5px;
     }
 
-    @media (max-width: 760px) {
+    .page-footer {
+      padding: 16px 28px;
+      background: #f1f5f9;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .page-footer span {
+      font-size: 13px;
+      color: var(--gray);
+    }
+
+    @media (max-width: 620px) {
       .page {
         margin: 0;
         border-radius: 0;
@@ -336,7 +383,11 @@
 
       .hero,
       .content {
-        padding: 30px 22px;
+        padding: 28px 20px;
+      }
+
+      h1 {
+        font-size: 22px;
       }
 
       .answer-box {
@@ -355,6 +406,11 @@
       .no-list {
         grid-template-columns: 1fr;
       }
+
+      .page-footer {
+        flex-direction: column;
+        gap: 4px;
+      }
     }
 
     @media print {
@@ -368,7 +424,9 @@
         border-radius: 0;
       }
 
-      .hero {
+      .hero,
+      .conclusion,
+      .page-accent {
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
       }
@@ -378,6 +436,7 @@
 
 <body>
   <main class="page">
+    <div class="page-accent"></div>
 
     <section class="hero">
       <div class="label">社会保険実務メモ</div>
@@ -426,9 +485,7 @@
           <div class="company-date">6月25日まで</div>
           <div class="company-sub">B社の健康保険組合</div>
         </div>
-
         <div class="arrow">→</div>
-
         <div class="company-card after">
           <div class="company-name">C社</div>
           <div class="company-date">6月26日から</div>
@@ -436,10 +493,7 @@
         </div>
       </div>
 
-      <p>
-        Aさんは6月25日までB社、6月26日からC社という前提です。
-      </p>
-
+      <p>Aさんは6月25日までB社、6月26日からC社という前提です。</p>
       <p>
         この場合、B社では6月に社会保険の資格を喪失します。
         社会保険料は、資格喪失日の属する月については発生せず、
@@ -447,20 +501,19 @@
       </p>
 
       <div class="key-box">
-        <div class="key-title">今回の一番重要なポイント</div>
+        <div class="key-title">今回の最重要ポイント</div>
         <p>
           7月支給給与から通常控除するのは6月分保険料ですが、B社では6月に資格喪失しているため、
           <span class="marker">B社の6月分社会保険料は発生しません。</span>
         </p>
       </div>
 
-      <h2>3. 7月25日にB社から支給があってもどうなるか</h2>
+      <h2>3. 7月25日にB社から支給があっても</h2>
 
       <p>
         B社が7月25日に手当や転勤一時金を支給したとしても、
         その時点でAさんはすでにB社の被保険者ではありません。
       </p>
-
       <p>
         そのため、B社では当該支給額から社会保険料を控除する必要はありません。
         また、B社の健康保険組合や年金事務所に、当該支給分に係る社会保険料を納付する必要もありません。
@@ -476,7 +529,6 @@
             そもそも社会保険上の報酬には該当しません。
           </p>
         </div>
-
         <div class="mini-card">
           <h3>報酬・賞与に当たるとしても</h3>
           <p>
@@ -498,12 +550,12 @@
       <h2>5. B社で不要となる対応</h2>
 
       <div class="no-list">
-        <div class="no-item">社会保険料の控除</div>
-        <div class="no-item">B社健保組合への納付</div>
-        <div class="no-item">年金事務所への納付</div>
-        <div class="no-item">標準報酬月額への反映</div>
-        <div class="no-item">標準賞与額への反映</div>
-        <div class="no-item">賞与支払届の提出</div>
+        <div class="no-item"><span class="no-badge">不要</span>社会保険料の控除</div>
+        <div class="no-item"><span class="no-badge">不要</span>B社健保組合への納付</div>
+        <div class="no-item"><span class="no-badge">不要</span>年金事務所への納付</div>
+        <div class="no-item"><span class="no-badge">不要</span>標準報酬月額への反映</div>
+        <div class="no-item"><span class="no-badge">不要</span>標準賞与額への反映</div>
+        <div class="no-item"><span class="no-badge">不要</span>賞与支払届の提出</div>
       </div>
 
       <h2>6. どの健康保険組合に払うのか</h2>
@@ -512,7 +564,6 @@
         B社としては、7月25日支給分について、
         <strong>どの健康保険組合にも社会保険料を納付しません。</strong>
       </p>
-
       <p>
         6月26日以降はAさんはC社の被保険者となるため、
         6月分以降の社会保険料は、C社の健康保険組合に対して、
@@ -538,7 +589,11 @@
       </div>
 
     </section>
+
+    <footer class="page-footer">
+      <span>土橋社労士事務所</span>
+      <span>令和8年6月22日</span>
+    </footer>
   </main>
 </body>
 </html>
-```
